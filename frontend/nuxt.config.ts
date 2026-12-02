@@ -1,8 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
-// GA4 measurement ID. Read at build time too: the cookie-control config below
-// needs it to name the `_ga_<id>` cookie.
-const gtagId = process.env.NUXT_PUBLIC_GTAG_ID ?? ''
 const cookiePolicyUrl = 'https://politicalwatch.es/politica-de-cookies/'
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui', '@nuxtjs/mdc', '@nuxtjs/seo', '@nuxt/scripts', '@dargmuesli/nuxt-cookie-control'],
@@ -23,8 +20,8 @@ export default defineNuxtConfig({
     apiBaseServer: '',
     public: {
       apiBase: 'http://localhost:8000',
-      // Google Analytics 4 measurement ID (`G-...`). Empty: no banner, no analytics.
-      gtagId
+      // Google Analytics 4 measurement ID (`G-...`), set via NUXT_PUBLIC_GTAG_ID. Empty: no banner, no analytics.
+      gtagId: ''
     }
   },
 
@@ -90,7 +87,9 @@ export default defineNuxtConfig({
           description: 'Cookies de analítica. Nos ayudan a entender cómo se usa el sitio.',
           // Key is the URL, value the label (qhld.es has them swapped)
           links: { [cookiePolicyUrl]: 'politicalwatch.es/politica-de-cookies' },
-          targetCookieIds: ['_ga', ...(gtagId ? [`_ga_${gtagId.replace(/^G-/, '')}`] : [])]
+          // Only removed on the current host; plugins/cookie-consent.client.ts clears `_ga` and
+          // every `_ga_*` on all domain levels, where GA actually sets them.
+          targetCookieIds: ['_ga']
         }
       ]
     }
