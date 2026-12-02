@@ -30,11 +30,13 @@ export default defineNuxtPlugin(() => {
     }
   })
 
+  // Runs on load too: GA cookies left from an earlier or outdated consent are
+  // cleared whenever there is no valid consent, not only when it is withdrawn.
   watch(consented, (value, previous) => {
-    if (!previous || value) return
-    proxy.gtag('consent', 'update', { analytics_storage: 'denied' })
+    if (value) return
+    if (previous) proxy.gtag('consent', 'update', { analytics_storage: 'denied' })
     removeAnalyticsCookies()
-  })
+  }, { immediate: true })
 })
 
 // cookie-control deletes `targetCookieIds` only on the current host, but GA
