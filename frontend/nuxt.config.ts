@@ -39,8 +39,8 @@ export default defineNuxtConfig({
       es: {
         // The default says continuing to browse means consent: not valid under the AEPD guide
         bannerDescription: 'Usamos Google Analytics para conocer el impacto de Vinculante.ai y seguir mejorándolo. Solo lo activamos si lo aceptas. Puedes aceptarlo, rechazarlo o configurar tus preferencias, y cambiar de opinión cuando quieras desde el pie de página.',
-        // Unambiguous reject labels (defaults: "Acepto lo necesario" / "Rechazar todo")
-        decline: 'Rechazar',
+        // Unambiguous reject labels (defaults: "Aceptar solo las necesarias" / "Rechazar todo")
+        acceptNecessary: 'Rechazar',
         declineAll: 'Rechazar todo'
       }
     },
